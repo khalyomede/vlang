@@ -1,13 +1,13 @@
-FROM alpine:3.23.5 AS build
+FROM alpine:3.25.0 AS build
 
 WORKDIR /opt/v
 
-RUN apk add --no-cache make git musl-dev gcc
+RUN apk add --no-cache make git musl-dev gcc gc-dev
 RUN git clone --depth 1 --single-branch --branch master https://github.com/vlang/v .
 RUN make
 RUN /opt/v/v symlink
 
-FROM alpine:3.23.5
+FROM alpine:3.25.0
 
 COPY --from=build /opt/v /opt/v
 COPY --from=build /usr/local/bin /usr/local/bin
